@@ -42,6 +42,7 @@
     .download-card.mac a.download-button:hover{filter:brightness(1.15);box-shadow:0 6px 24px rgba(102,67,234,.5)}
     .help{margin:11px 0 0;color:#91a7c5;font-size:12px}.help strong{color:#c7dbf4}.help a{color:#75caff;text-decoration:underline;text-underline-offset:3px}
     .cloud-panel{display:flex;flex-direction:column;min-height:100%;padding:22px;border:1px solid #40539c;border-radius:16px;background:radial-gradient(circle at 80% 12%,rgba(106,83,233,.25),transparent 43%),linear-gradient(155deg,rgba(24,35,82,.96),rgba(7,17,42,.96));box-shadow:0 20px 50px #0006,inset 0 1px rgba(166,150,255,.14)}.cloud-mark{display:grid;place-items:center;width:58px;height:58px;margin:10px 0 18px;border:1px solid #7566ce;border-radius:16px;background:linear-gradient(145deg,#483891,#173365);box-shadow:0 0 38px #6652e34d}.cloud-mark svg{width:34px;height:34px;fill:none;stroke:#d3c9ff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.cloud-panel .eyebrow{color:#beaaff;margin-bottom:6px}.cloud-panel h2{font-size:clamp(23px,2.5vw,29px);margin:0 0 10px;line-height:1.25}.cloud-panel p:not(.eyebrow){margin:0;color:#b7c7e4;font-size:13px}.cloud-button{display:flex;align-items:center;justify-content:center;width:100%;margin-top:auto;min-height:40px;padding:0 16px;border:1px solid #8275f0;border-radius:24px;background:linear-gradient(110deg,#5e46ec,#2871f3);box-shadow:0 6px 20px rgba(94,70,236,.32);color:#fff;font-size:13px;font-weight:700;white-space:nowrap;transition:filter .2s,box-shadow .2s;cursor:pointer}.cloud-button:hover{filter:brightness(1.14);box-shadow:0 8px 26px rgba(94,70,236,.48)}.cloud-note{display:block;margin-top:7px;color:#7be0aa;font-size:11px;text-align:center}
+    .backup-download-card{border-color:#2c658f;background:linear-gradient(150deg,rgba(13,40,72,.94),rgba(5,16,39,.96))}.backup-download-card .platform{color:#78cfff}.backup-download-card .platform-icon{border-color:#347abf;background:linear-gradient(145deg,#143d7e,#10265b)}.backup-download-card .backup-url{display:block;margin-top:5px;color:#6f8eaf;font:10px/1.45 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;overflow-wrap:anywhere;user-select:text;cursor:text}
     .demo-section{margin-top:22px}
     .demo-card{display:grid;grid-template-columns:148px minmax(0,1fr) auto;align-items:center;gap:20px;padding:14px 18px;border:1px solid #2d456a;border-radius:16px;background:linear-gradient(150deg,rgba(15,31,61,.94),rgba(6,16,36,.96));box-shadow:0 16px 38px #0005,inset 0 1px rgba(116,193,255,.12)}
     .demo-cover-wrap{position:relative;width:148px;height:88px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 4px 16px #0006;flex-shrink:0}
@@ -123,10 +124,59 @@
     @media(max-width:900px){.service-layout{grid-template-columns:1fr}.cloud-panel{min-height:300px}.cloud-mark{margin:8px 0 20px}.cloud-button{margin-top:28px}.demo-card{grid-template-columns:130px minmax(0,1fr) auto;gap:16px}.compute-grid,.sub-estimate-grid{grid-template-columns:1fr}}
     @media(max-width:680px){.demo-card{grid-template-columns:1fr;gap:14px;padding:16px}.demo-cover-wrap{width:100%;height:150px}.demo-button{width:100%}}
     @media(max-width:600px){.container{width:calc(100% - 36px)}.top{height:60px}.brand{font-size:15px}.brand img{width:34px;height:34px}.top nav{gap:12px}.contact-link{padding:7px 11px;font-size:11px}main{padding:54px 0 70px}.intro p:last-child{font-size:14px}.service-layout{gap:26px;margin-top:30px}.service-heading{font-size:19px}.download-card{grid-template-columns:46px minmax(0,1fr);gap:11px;min-height:0;padding:16px}.platform-icon{width:46px;height:46px}.download-card h3{font-size:16px}.download-button{grid-column:1/-1;width:100%}.cloud-panel{padding:23px;min-height:0}.cloud-mark{width:60px;height:60px}.footer-inner{align-items:flex-start;flex-direction:column;justify-content:center;padding:0;gap:12px}}
+    .service-layout>*{min-width:0}.download-info{min-width:0}
+    @media(max-width:900px){
+      .top{height:auto;min-height:70px}.top-inner{display:grid;grid-template-columns:1fr auto;gap:12px;padding:14px 0}
+      .top .brand{grid-column:1;grid-row:1}.contact-link{grid-column:2;grid-row:1}
+      .top nav{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px}
+    }
+    @media(max-width:600px){
+      main{padding:30px 0 48px}.intro h1{font-size:clamp(27px,7vw,36px);line-height:1.35;letter-spacing:-.035em;overflow-wrap:anywhere}
+      .intro p:last-child{line-height:1.8}.top .container{width:calc(100% - 32px)}.top nav{gap:10px 18px;line-height:1.6}
+      .download-card{padding:16px;gap:12px}.download-button{min-height:44px;font-size:14px}
+      .platform-head{flex-wrap:wrap}.download-meta{font-size:12px;gap:6px}.meta-hash{flex-wrap:wrap;max-width:100%}
+      .download-card .arch{font-size:13px}.help,.cloud-panel p:not(.eyebrow),.compute-desc{font-size:14px}
+      .cloud-panel,.compute-card{padding:20px}.cloud-button,.demo-button{min-height:44px;font-size:14px}
+      .demo-cover-wrap{height:auto;aspect-ratio:16/9}.demo-cover{height:100%}.demo-tip{overflow-wrap:anywhere}
+      .pricing-badge-bar{display:flex;white-space:normal;font-size:13px}
+      .pricing-table{min-width:0;table-layout:fixed;font-size:12px}
+      .pricing-table th,.pricing-table td{padding:12px 7px;overflow-wrap:anywhere}
+      .pricing-table th:first-child{width:48%}.pricing-table th.col-free,.pricing-table th.col-corp{width:26%}
+      .pricing-table .feature-cell{gap:0}.pricing-table .feature-icon{display:none}.pricing-table .feature-title{font-size:13px}.pricing-table .feature-desc{font-size:12px}
+      .pricing-table-foot{padding:14px;font-size:12px}
+      .sub-estimate-head{align-items:flex-start;flex-wrap:wrap}.strip-row,.strip-tier-line{flex-wrap:wrap}
+      .compute-price.blue{font-size:21px;line-height:1.5}.footer-records{gap:10px}
+    }
+    .menu-toggle{display:none;border:0;background:none;color:#fff;font-size:22px;cursor:pointer;padding:6px;line-height:1}
+    @media(max-width:900px){
+      .top{height:64px;min-height:64px;z-index:10}
+      .top .top-inner{display:flex;align-items:center;gap:12px;padding:0;height:100%}
+      .top .brand{flex-shrink:0}.menu-toggle{display:block;margin-left:auto}
+      .top .contact-link{flex-shrink:0}
+      .top nav{display:none;position:absolute;top:100%;left:0;right:0;padding:18px 24px;background:#07142d;border-bottom:1px solid #2b5a94;box-shadow:0 14px 24px #0005;flex-direction:column;align-items:flex-start;gap:16px;font-size:14px}
+      .top nav.open{display:flex}
+      .top nav a{display:block;width:100%;padding:5px 0}
+    }
+    .creator-section{margin-top:22px;scroll-margin-top:85px}
+    .creator-banner{display:grid;grid-template-columns:1fr 1fr;align-items:center;position:relative;isolation:isolate;min-height:242px;overflow:hidden;border:1px solid #475b9e;border-radius:16px;background:radial-gradient(ellipse at 64% 90%,#55309f66,transparent 60%),linear-gradient(110deg,#0c2343,#10172f 60%,#251b43);box-shadow:0 16px 38px #0005;transition:border-color .2s,box-shadow .2s}
+    .creator-banner:hover{border-color:#9685ff;box-shadow:0 18px 42px #0006,0 0 30px #6f51e522}
+    .creator-banner:focus-visible{outline:3px solid #84d4ff;outline-offset:4px}
+    .creator-copy{padding:30px 34px;z-index:2}
+    .creator-copy .eyebrow{color:#b7adff;font-size:11px}
+    .creator-copy h2{margin:10px 0;font-size:clamp(24px,3vw,32px);line-height:1.2;letter-spacing:-.03em}
+    .creator-copy p:not(.eyebrow){margin:0;color:#aabed9;font-size:14px;line-height:1.7}
+    .creator-cta{display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:9px 17px;border-radius:24px;background:linear-gradient(110deg,#6747dc,#3177eb);box-shadow:0 5px 20px #5536be44;font-size:13px;font-weight:700}
+    .creator-cta svg{width:16px;height:16px;fill:currentColor}
+    .creator-art{position:relative;height:260px;margin:-10px 10px -10px 0;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 94%,transparent)}
+    .creator-art img{position:absolute;width:37%;height:205px;object-fit:cover;object-position:center;border:3px solid #ffffff26;border-radius:10px;box-shadow:0 18px 28px #0009}
+    .creator-art img:nth-child(1){left:3%;top:38px;transform:rotate(-12deg)}
+    .creator-art img:nth-child(2){left:32%;top:8px;transform:rotate(3deg);z-index:2}
+    .creator-art img:nth-child(3){left:61%;top:45px;transform:rotate(13deg)}
+    @media(max-width:600px){.creator-banner{grid-template-columns:1fr}.creator-copy{padding:24px 22px 12px}.creator-copy h2{font-size:27px}.creator-copy p:not(.eyebrow){font-size:14px}.creator-art{height:188px;margin:0 12px;mask-image:linear-gradient(180deg,#000 85%,transparent)}.creator-art img{height:168px}.creator-art img:nth-child(1){top:25px}.creator-art img:nth-child(2){top:10px}.creator-art img:nth-child(3){top:30px}.creator-cta{min-height:42px}}
   </style>
 </head>
 <body>
-  <header class="top"><div class="container top-inner"><a class="brand" href="index.html#home"><img src="assets/mbtv-logo.png" alt=""><span>MBTV</span></a><nav aria-label="页面导航"><a href="index.html#home">返回首页</a><a href="#downloads">软件下载</a><a href="#demo">演示项目</a><a href="#pricing">定价与功能清单</a></nav><a class="contact-link" href="index.html#contact">联系我们</a></div></header>
+  <header class="top"><div class="container top-inner"><a class="brand" href="index.html#home"><img src="assets/mbtv-logo.png" alt=""><span>MBTV</span></a><button class="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="download-nav">☰</button><nav id="download-nav" aria-label="页面导航"><a href="index.html#home">返回首页</a><a href="#downloads">软件下载</a><a href="#demo">演示项目</a><a href="#pricing">定价与功能清单</a></nav><a class="contact-link" href="index.html#contact">联系我们</a></div></header>
   <main><div class="container">
     <div class="intro"><p class="eyebrow">MBTV DESKTOP / 免费个人版下载</p><h1>首家达成“可交付标准”的一键生成本地AI短剧制作平台</h1><p>MBTV只在本地电脑存储剧本、分镜脚本与图片、视频，保护你的资产</p></div>
     <div id="downloads" class="service-layout">
@@ -175,6 +225,17 @@
           </div>
           <button class="download-button" type="button" disabled>加载中...</button>
         </article>
+
+        <article class="download-card backup-download-card">
+          <div class="platform-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 22h16a6 6 0 0 0 .6-12A8.5 8.5 0 0 0 8.3 9.3 6.5 6.5 0 0 0 8 22Z"/><path d="M16 14v8m-3-3 3 3 3-3"/></svg></div>
+          <div class="download-info">
+            <div class="platform-head"><p class="platform">备用下载</p></div>
+            <h3>百度网盘下载</h3>
+            <p class="arch">提取码：mbtv · 可手动复制下方 URL</p>
+            <code class="backup-url">https://pan.baidu.com/s/1ai6W2sTHgS6rtXNNcbFrvw?pwd=mbtv</code>
+          </div>
+          <a class="download-button" href="https://pan.baidu.com/s/1ai6W2sTHgS6rtXNNcbFrvw?pwd=mbtv" target="_blank" rel="noopener noreferrer">打开网盘</a>
+        </article>
       </div><p class="help">不确定 Mac 的芯片类型？打开<strong>苹果菜单 → 关于本机</strong>查看。如需了解试用安排，可<a href="index.html#contact">联系我们</a>。</p></section>
       <section class="cloud-panel" aria-labelledby="cloud-title"><p class="eyebrow">MBTV CLOUD / 云端服务</p><div class="cloud-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M13 34h23a9 9 0 0 0 1-18 13 13 0 0 0-25-2 10 10 0 0 0 1 20Z"/><circle cx="22" cy="25" r="3"/><path d="M25 25h10m-3 0v4"/></svg></div><h2 id="cloud-title">获取云端服务令牌</h2><p>注册云端服务后，可在这里获取用于连接 MBTV 云端服务的令牌。</p><a class="cloud-button" href="https://demo.mbtv.me" target="_blank" rel="noopener noreferrer">注册云端服务</a><span class="cloud-note">服务状态正常</span></section>
     </div>
@@ -198,6 +259,22 @@
           </a>
         </div>
       </div>
+    </section>
+
+    <section id="creators" class="creator-section" aria-labelledby="creators-title">
+      <a class="creator-banner" href="/gallery/" aria-label="用户作品展示，浏览 MBTV 创作者作品">
+        <div class="creator-copy">
+          <p class="eyebrow">MBTV CREATOR UNIVERSE / 创作者影像宇宙</p>
+          <h2 id="creators-title">用户作品展示</h2>
+          <p>不同的人，创造不同的世界。<br>看看 MBTV 用户创作的“未剪辑过”的原始分镜图与镜头视频片段。</p>
+          <span class="creator-cta"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3v14l11-7z"/></svg>探索用户作品</span>
+        </div>
+        <div class="creator-art" aria-hidden="true">
+          <img src="assets/gallery-user1.jpg" alt="" width="640" height="640" loading="lazy">
+          <img src="assets/gallery-user2.jpg" alt="" width="640" height="640" loading="lazy">
+          <img src="assets/gallery-user7.jpg" alt="" width="640" height="640" loading="lazy">
+        </div>
+      </a>
     </section>
 
     <section id="pricing" class="pricing-section" aria-labelledby="pricing-title">
@@ -690,5 +767,22 @@
     }
   })();
   </script>
+<script>
+(() => {
+  const menu = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('#download-nav');
+  function setOpen(open) {
+    nav.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? '关闭导航' : '打开导航');
+  }
+  menu.addEventListener('click', () => setOpen(menu.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { setOpen(false); menu.focus(); }
+  });
+  document.addEventListener('click', event => { if (!event.target.closest('.top')) setOpen(false); });
+})();
+</script>
 </body>
 </html>
