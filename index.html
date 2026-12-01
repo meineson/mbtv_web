@@ -48,8 +48,8 @@
     }
     .person-art{background-size:400% auto;background-repeat:no-repeat}
     .top-actions{display:flex;align-items:center;gap:9px;white-space:nowrap}
-    .trial-download{padding:9px 17px;border:1px solid rgba(100,185,255,.62);border-radius:25px;background:rgba(21,65,126,.48);color:#d8efff;font-size:12px;font-weight:700;white-space:nowrap;transition:background .2s,border-color .2s}
-    .trial-download:hover,.trial-download:focus-visible{background:rgba(37,115,210,.72);border-color:#80d2ff}
+    .trial-download{display:inline-flex;align-items:center;justify-content:center;padding:9px 17px;border:0;border-radius:25px;background:linear-gradient(110deg,#15803d,#16a34a);box-shadow:0 6px 25px rgba(22,163,74,.25);color:#fff;font-size:12px;font-weight:700;white-space:nowrap;transition:filter .2s,box-shadow .2s}
+    .trial-download:hover,.trial-download:focus-visible{filter:brightness(1.16);box-shadow:0 6px 25px rgba(22,163,74,.4)}
     @media(max-width:520px){.top-actions{gap:5px}.trial-download{font-size:11px;padding:7px 9px}}
     @media(max-width:800px){
       .hero{height:auto;background:linear-gradient(180deg,#061026,#071831)}
@@ -243,12 +243,39 @@
     .showcase-main{display:block}
     .showcase-player{border:1px solid rgba(79,152,231,.5);border-radius:13px;background:#020712;box-shadow:0 24px 60px #0008,0 0 35px rgba(26,89,215,.16)}
     .showcase-screen{width:100%;height:auto;aspect-ratio:16/9;max-height:min(calc(100dvh - var(--header-height) - 152px),calc(var(--chapter-max) - 152px));background-color:#020712;background-position:center 30%}
-    .showcase-video{object-fit:cover;object-position:center 30%}
+    .showcase-video{object-fit:contain;object-position:center}
     .showcase-screen:after{content:"";position:absolute;inset:0 0 auto;height:90px;pointer-events:none;background:linear-gradient(rgba(0,0,0,.44),transparent)}
     .showcase-player-foot{height:72px;padding:9px 28px;border-top:1px solid rgba(96,159,229,.28);background:linear-gradient(90deg,#071831,#0a1730 55%,#050e20)}
     .showcase-player-foot h3{font-size:16px;margin:1px 0}.showcase-player-foot p{font-size:11px}.showcase-next{padding:9px 17px;font-size:12px}
     .showcase .page-next{display:none}
     @media(max-width:800px){main>section.showcase{display:block;min-height:0;padding:44px 0 36px}.showcase-intro{left:18px;top:13px}.showcase-eyebrow{font-size:9px}.showcase-screen{height:auto;max-height:none;aspect-ratio:16/9}.showcase-video{object-fit:contain}.showcase-player-foot{height:72px;padding:9px 18px}.showcase-player-foot h3{font-size:14px}.showcase-next{font-size:11px;padding:8px 12px}}
+    @media(max-width:1100px){
+      .top .top-inner{gap:12px}.top .menu-toggle{display:block;margin-left:auto}
+      .top nav{display:none;position:absolute;top:100%;left:0;right:0;padding:18px 24px;background:#07142d;border-bottom:1px solid #2b5a94;flex-direction:column;align-items:flex-start;gap:16px}
+      .top nav.open{display:flex}
+    }
+    @media(max-width:800px){
+      .top .top-inner{width:calc(100% - 24px);gap:8px}.top .brand{flex-shrink:0;gap:5px;font-size:15px}.top .brand img{width:30px;height:30px}
+      .top .top-actions{gap:6px;flex-shrink:0}.top .nav-cta,.top .trial-download{padding:8px 11px;font-size:12px;line-height:1.5}
+      .top .menu-toggle{padding:4px;font-size:22px}
+      .hero h1{white-space:normal;font-size:clamp(36px,10vw,54px)}
+      .hero-grid,.method-grid,.why-inner,.lower,.contact-inner{min-width:0}
+      .method-cards{grid-template-columns:1fr;gap:12px}.method-card{height:auto;min-height:220px;padding:22px}.method-arrow{display:none}.method-card ul{font-size:14px}
+      .ability{min-height:0;padding:22px 18px}.ability .desc{width:100%;font-size:14px}.ability ul{font-size:13px}
+      .ability .visual{position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:16/9;margin:16px 0}
+      .ability .mini-timeline{display:none}.ability button{position:relative;inset:auto;margin-top:14px;font-size:13px}
+      .qr-box{flex-wrap:wrap;min-width:0}.qr-box>div{min-width:0}.footer-records{gap:8px 14px}
+      .showcase-player-foot{height:auto;min-height:72px;flex-wrap:wrap}.showcase-player-foot>div{min-width:0}
+    }
+    @media(max-width:360px){.top .nav-cta,.top .trial-download{padding:8px;font-size:11px}.top .brand{font-size:13px}.top .top-inner{gap:4px}}
+    main>section.showcase:before,.showcase-screen:after{display:none}
+    .showcase-intro{position:relative;inset:auto;margin:0 0 14px;text-shadow:none}
+    .showcase-eyebrow{font-size:12px}
+    .showcase-screen{position:relative;height:clamp(240px,calc(100dvh - 260px),620px);max-height:none;aspect-ratio:auto;background:#000 center/contain no-repeat}
+    .showcase-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#000}
+    .showcase-player-foot{height:auto;min-height:80px;flex-wrap:wrap}
+    @media(max-width:800px){html{scroll-snap-type:none}.showcase-intro{inset:auto;margin:0 0 12px}.showcase-screen{height:auto;aspect-ratio:16/9}.showcase-eyebrow{font-size:11px}.showcase-player-foot{padding:14px}.showcase-current-title{overflow-wrap:anywhere}}
+    .contact-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.contact-group-link{background:linear-gradient(100deg,#154c9e,#168fdc);box-shadow:0 6px 25px rgba(22,143,220,.22)}.social-links{display:flex;flex-wrap:wrap;gap:7px 15px;margin-top:15px}.social-links a{font-size:12px;color:#b9d9f8;overflow-wrap:anywhere}.social-links a:hover{text-decoration:underline;color:#fff}
   </style>
 </head>
 <body>
@@ -271,7 +298,7 @@
 <div class="theater-scrim" aria-hidden="true"></div>
 <div class="theater-controls" aria-label="背景成片播放器"><div class="theater-now"><span>正在放映</span><strong></strong></div><button class="theater-toggle" type="button" aria-label="暂停背景视频">Ⅱ</button><button class="theater-sound" type="button" aria-label="开启背景视频声音" data-muted="true"><svg class="sound-off-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l5 6M21 9l-5 6"/></svg><svg class="sound-on-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></button><button class="theater-next" type="button" aria-label="播放下一部" title="播放下一部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14l11-7zM19 5v14"/></svg></button><a class="theater-catalog" href="#showcase" aria-label="查看全部成片" title="查看全部成片"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="5" cy="18" r="1"/><path d="M9 6h11M9 12h11M9 18h11"/></svg></a></div>
 <div class="site">
-  <header class="top"><div class="container top-inner"><a class="brand" href="#home"><img src="assets/mbtv-logo.png" alt=""><span>MBTV</span></a><button class="menu-toggle" aria-label="打开导航" aria-expanded="false">☰</button><nav aria-label="主导航"><a href="#home">首页</a><a href="#method">M+B 制片方法</a><a href="#pipeline">AI 制片流水线</a><a href="#deployment">本地化部署</a><a href="#compare">差异对比</a><a href="#showcase">成片演示</a><a href="download.html#pricing">定价与功能清单</a></nav><div class="top-actions"><a class="nav-cta" href="#contact">联系我们</a><a class="trial-download" href="download.html">下载试用</a></div></div></header>
+  <header class="top"><div class="container top-inner"><a class="brand" href="#home"><img src="assets/mbtv-logo.png" alt=""><span>MBTV</span></a><button class="menu-toggle" aria-label="打开导航" aria-expanded="false">☰</button><nav aria-label="主导航"><a href="#home">首页</a><a href="#method">M+B 制片方法</a><a href="#pipeline">AI 制片流水线</a><a href="#deployment">本地化部署</a><a href="#compare">差异对比</a><a href="#showcase">成片演示</a><a href="download.html#pricing">定价与功能清单</a></nav><div class="top-actions"><a class="nav-cta" href="#contact">联系我们</a><a class="trial-download" href="download.html">免费下载</a></div></div></header>
   <aside class="side" aria-label="章节导航"><a href="#home" class="active"><i>01</i>首页</a><a href="#method"><i>02</i>M+B 制片方法</a><a href="#why"><i>03</i>为什么需要</a><a href="#abilities"><i>04</i>视频围读</a><a href="#previs"><i>05</i>3D 预演</a><a href="#pipeline"><i>06</i>AI 制片流水线</a><a href="#deployment"><i>07</i>本地化部署</a><a href="#compare"><i>08</i>差异与对比</a><a href="#audience"><i>09</i>适合人群</a><a href="#showcase"><i>10</i>成片演示</a><a href="#contact"><i>11</i>联系我们</a></aside>
   <main>
     <section id="home" class="hero section"><div class="container hero-grid"><div class="hero-copy"><h1>从想法到成片</h1><div class="slogan">Mind it, Build it.</div><p>MBTV 是面向影视、漫剧与短剧制作的 AIGC 制片工作台。从剧本改编、分镜拆解，到故事板绘图、运镜设计与视频生成，让一个故事从想法逐步走向成片。</p><div class="hero-actions"><a class="primary" href="#method">了解 MBTV　→</a><a class="outline" href="#showcase">▶　观看成片</a></div></div><div class="hero-art"><img src="assets/hero-stage-v2.jpg" alt="蓝、紫、粉、橙电影胶片构成的 MB 标志"></div></div></section>
@@ -385,6 +412,47 @@ var _hmt = _hmt || [];
   hm.src = "https://hm.baidu.com/hm.js?e7a64b180e5ef945379a3bcc87864935";
   var s = document.getElementsByTagName("script")[0]; 
   s.parentNode.insertBefore(hm, s);
+})();
+</script>
+<script>
+(() => {
+  const links = [
+    ['https://www.toutiao.com/c/user/token/CizTVMqAwJUiDh0YRL_Ym26T4Wj4MTJagyDBwJod9XrlqwCnY-6FNYKhMFE8QhpJCjwAAAAAAAAAAAAAUTQg2C5lrkIQJpz7c9bSt1MyuR7SQIZVldI9F3SUhTFark8EQGAi98dD-l0IFN-C1LcQ2pCjDhjDxYPqBCIBA1N_ZJE=/', '今日头条号：@MBTV漫布制片 ↗'],
+    ['https://space.bilibili.com/3546939157121832', 'B站：@MBTV漫布制片 ↗'],
+    ['https://www.douyin.com/user/MS4wLjABAAAAWb_fNoZFOCckSPY72z3XDSH0z2fMEqjo2MES92VE-_WOM0s_x_2gRMRV5pLng23U', '抖音：@MBTV AGIC 漫布制片 ↗'],
+    ['https://weixin.qq.com/sph/AmBUEhaHof', '微信视频号：@MBTV漫布制片 ↗']
+  ];
+  const contactLinks = document.querySelector('.contact-links');
+  if (contactLinks) {
+    contactLinks.replaceChildren(Object.assign(document.createElement('a'), {href: 'mailto:meineson@gmail.com', textContent: 'meineson@gmail.com'}));
+  }
+  const businessCopy = document.querySelector('.qr-box p');
+  if (businessCopy) businessCopy.textContent = '企业版咨询 · 申请分销代理 · 算力合作';
+  const kefu = document.querySelector('.contact-open-kefu');
+  if (kefu && !document.querySelector('.contact-group-link')) {
+    kefu.parentElement.classList.add('contact-actions');
+    const group = document.createElement('a');
+    group.className = 'primary contact-group-link';
+    group.href = 'https://v.douyin.com/group/911980988600';
+    group.target = '_blank';
+    group.rel = 'noopener noreferrer';
+    group.textContent = '用户交流群　↗';
+    kefu.insertAdjacentElement('afterend', group);
+  }
+  const actions = document.querySelector('.contact-actions');
+  if (actions && !document.querySelector('.social-links')) {
+    const socialLinks = document.createElement('div');
+    socialLinks.className = 'social-links';
+    links.forEach(([href, label]) => {
+      const link = document.createElement('a');
+      link.href = href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = label;
+      socialLinks.append(link);
+    });
+    actions.insertAdjacentElement('afterend', socialLinks);
+  }
 })();
 </script>
 </body></html>
